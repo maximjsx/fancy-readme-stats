@@ -342,9 +342,210 @@ function getBackground(
       </g>
       
       `,
+    space: `
+      <defs>
+        <mask id="${maskId}" x="0" y="0" width="${width}" height="99%">
+          <rect x="0" y="0" width="${width - 1}" height="99%" rx="${border_radius}" fill="white"/>
+        </mask>
+      </defs>
+
+      <g class="parallax-background" mask="url(#${maskId})">
+        ${renderSpace()}
+        <rect x="0" y="0" width="${width}" height="${height}" fill="#000000" opacity="${dark_bg / 10}" />
+      </g>
+    `,
+
+    aurora: `
+      <defs>
+        <mask id="${maskId}" x="0" y="0" width="${width}" height="99%">
+          <rect x="0" y="0" width="${width - 1}" height="99%" rx="${border_radius}" fill="white"/>
+        </mask>
+      </defs>
+
+      <g class="parallax-background" mask="url(#${maskId})">
+        ${renderAurora()}
+        <rect x="0" y="0" width="${width}" height="${height}" fill="#000000" opacity="${dark_bg / 10}" />
+      </g>
+    `,
   };
 
   return backgrounds[theme] || backgrounds["beach"];
+}
+
+function renderStarField(count, minRadius, maxRadius, maxY = height) {
+  return Array.from({ length: count }, () => {
+    const radius = minRadius + Math.random() * (maxRadius - minRadius);
+    const fill = Math.random() < 0.25 ? "#cbdbff" : "#fff4de";
+    return `<circle cx="${Math.random() * width}" cy="${Math.random() * maxY}" r="${radius}" fill="${fill}" opacity="${0.3 + Math.random() * 0.6}"/>`;
+  }).join("");
+}
+
+// every layer is drawn twice side by side and slid by one card width, so the loop has no seam
+function renderSpaceLayers() {
+  return [
+    { count: 70, min: 0.3, max: 0.6, speed: 180 },
+    { count: 30, min: 0.6, max: 1, speed: 90 },
+    { count: 10, min: 1, max: 1.6, speed: 45 },
+  ]
+    .map((layer) => {
+      const stars = renderStarField(layer.count, layer.min, layer.max);
+      return `
+        <g style="animation: spaceDrift ${layer.speed}s linear infinite">
+          ${stars}
+          <g transform="translate(${width}, 0)">${stars}</g>
+        </g>
+      `;
+    })
+    .join("");
+}
+
+function renderSpace() {
+  return `
+    <defs>
+      <linearGradient id="spaceGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#05060d"/>
+        <stop offset="100%" stop-color="#0d1028"/>
+      </linearGradient>
+      <radialGradient id="nebulaWarm">
+        <stop offset="0%" stop-color="#c98a5a" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#c98a5a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="nebulaCool">
+        <stop offset="0%" stop-color="#6a4cff" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#6a4cff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="galaxyCore">
+        <stop offset="0%" stop-color="#fff4de" stop-opacity="0.6"/>
+        <stop offset="30%" stop-color="#e8d8ff" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#9aa8ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="planetBody" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#d9b48c"/>
+        <stop offset="45%" stop-color="#8a5a3c"/>
+        <stop offset="100%" stop-color="#1a0f0a"/>
+      </radialGradient>
+      <linearGradient id="planetRing" x1="0" x2="1">
+        <stop offset="0%" stop-color="#fff4de" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#fff4de" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#fff4de" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="meteorTail">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+      </linearGradient>
+      <filter id="spaceHaze" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="5"/>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#spaceGradient)"/>
+
+    <g class="nebula">
+      <ellipse cx="${width * 0.2}" cy="${height * 0.85}" rx="${width * 0.35}" ry="${height * 0.5}" fill="url(#nebulaCool)"/>
+      <ellipse cx="${width * 0.8}" cy="${height * 0.2}" rx="${width * 0.3}" ry="${height * 0.5}" fill="url(#nebulaWarm)"/>
+    </g>
+
+    <g style="animation: planetDrift 260s linear -120s infinite">
+      <g transform="translate(0, ${height * 0.3}) rotate(-24)">
+        <g class="galaxy">
+          <ellipse rx="34" ry="10" fill="url(#galaxyCore)" filter="url(#spaceHaze)"/>
+          <ellipse rx="22" ry="5" fill="url(#galaxyCore)" transform="rotate(38)" filter="url(#spaceHaze)"/>
+          <ellipse rx="6" ry="2.4" fill="#fff4de" opacity="0.4"/>
+        </g>
+      </g>
+    </g>
+
+    ${renderSpaceLayers()}
+
+    <g style="animation: planetDrift 120s linear -40s infinite">
+      <g transform="translate(0, ${height * 0.78}) rotate(-16)" fill="none" stroke="url(#planetRing)" stroke-width="1">
+        <path d="M-30 0 A30 6 0 0 1 30 0" opacity="0.5"/>
+        <circle r="13" fill="url(#planetBody)" stroke="none"/>
+        <path d="M-30 0 A30 6 0 0 0 30 0"/>
+      </g>
+    </g>
+
+    <g transform="translate(${width * 0.75}, 10) rotate(155)">
+      <rect class="meteor" width="60" height="1" fill="url(#meteorTail)" style="animation-duration: 9s; animation-delay: 3s"/>
+    </g>
+    <g transform="translate(${width * 0.35}, 4) rotate(150)">
+      <rect class="meteor" width="50" height="1" fill="url(#meteorTail)" style="animation-duration: 14s; animation-delay: 8s"/>
+    </g>
+  `;
+}
+
+// a curtain is a wavy bright lower edge that fades out upwards, drawn wider than the card so it can sway
+function renderAuroraCurtain(band, i) {
+  const base = height * band.y;
+  const top = base - height * band.reach;
+  const wave = width / band.waves;
+  const from = -width;
+  const to = width * 2;
+  const segments = [];
+  for (let x = to, k = 0; x > from; x -= wave / 2, k++) {
+    const dip = k % 2 === 0 ? band.amp : -band.amp;
+    segments.push(`Q${x - wave / 4} ${base + dip} ${x - wave / 2} ${base}`);
+  }
+  return `
+    <linearGradient id="auroraCurtain${i}" gradientUnits="userSpaceOnUse" x1="0" y1="${top}" x2="0" y2="${base + band.amp}">
+      <stop offset="0%" stop-color="${band.tip}" stop-opacity="0"/>
+      <stop offset="55%" stop-color="${band.tip}" stop-opacity="0.35"/>
+      <stop offset="85%" stop-color="${band.glow}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="${band.glow}" stop-opacity="0"/>
+    </linearGradient>
+    <g class="aurora-band" style="animation-duration: ${band.duration}s, ${band.duration / 3}s">
+      <path d="M${from} ${top} L${to} ${top} L${to} ${base} ${segments.join(" ")} Z"
+            fill="url(#auroraCurtain${i})" opacity="${band.opacity}" filter="url(#auroraBlur)"/>
+    </g>
+  `;
+}
+
+function renderAuroraBands() {
+  const bands = [
+    { y: 0.42, reach: 0.38, amp: height * 0.12, waves: 1.6, glow: "#3dffb0", tip: "#8a6bff", duration: 16, opacity: 0.85 },
+    { y: 0.3, reach: 0.3, amp: height * 0.09, waves: 2.2, glow: "#5effd1", tip: "#33b4ff", duration: 23, opacity: 0.55 },
+    { y: 0.55, reach: 0.25, amp: height * 0.07, waves: 2.8, glow: "#2bffa0", tip: "#1fd1c2", duration: 12, opacity: 0.4 },
+  ];
+  return `
+    <mask id="auroraRaysMask" maskUnits="userSpaceOnUse" x="${-width}" y="0" width="${width * 3}" height="${height}">
+      <rect x="${-width}" y="0" width="${width * 3}" height="${height}" filter="url(#auroraRays)"/>
+    </mask>
+    <g mask="url(#auroraRaysMask)">
+      ${bands.map(renderAuroraCurtain).join("")}
+    </g>
+  `;
+}
+
+function renderMountains(baseY, peaks, color) {
+  const step = width / (peaks.length - 1);
+  const points = peaks.map((peak, i) => `${i * step},${height * (baseY - peak)}`).join(" ");
+  return `<polygon points="0,${height} ${points} ${width},${height}" fill="${color}"/>`;
+}
+
+function renderAurora() {
+  return `
+    <defs>
+      <linearGradient id="auroraSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#020617"/>
+        <stop offset="100%" stop-color="#0a2233"/>
+      </linearGradient>
+      <filter id="auroraBlur" x="-20%" y="-50%" width="140%" height="200%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <filter id="auroraRays" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.002" numOctaves="2" seed="4"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -0.45"/>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#auroraSky)"/>
+
+    <g class="stars">${renderStarField(40, 0.4, 1, height * 0.7)}</g>
+    <g class="stars star2">${renderStarField(12, 0.6, 1.2, height * 0.5)}</g>
+
+    ${renderAuroraBands()}
+
+    ${renderMountains(0.86, [0.12, 0.28, 0.18, 0.36, 0.22, 0.3, 0.14, 0.26, 0.1], "#0b1a26")}
+    ${renderMountains(0.98, [0.08, 0.2, 0.1, 0.24, 0.14, 0.2, 0.06], "#050d14")}
+  `;
 }
 
 function renderRainDrops() {

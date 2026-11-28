@@ -524,6 +524,20 @@ export const themes = {
     bg_color: "transparent",
     border_color: "ffffff",
   },
+  space: {
+    title_color: "fff4de",
+    icon_color: "f4d6a8",
+    text_color: "f4f1ea",
+    bg_color: "transparent",
+    border_color: "2a2d45",
+  },
+  aurora: {
+    title_color: "c9fff0",
+    icon_color: "5effd1",
+    text_color: "e6fffa",
+    bg_color: "transparent",
+    border_color: "1d4a52",
+  },
 };
 
 export default themes;

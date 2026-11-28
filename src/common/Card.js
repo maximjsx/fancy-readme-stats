@@ -283,6 +283,59 @@ class Card {
     .layer-6 {
       animation: move 25s linear infinite;
     }
+
+    @keyframes spaceDrift {
+      to { transform: translateX(-${this.width}px); }
+    }
+
+    @keyframes planetDrift {
+      from { transform: translateX(${this.width + 60}px); }
+      to { transform: translateX(-120px); }
+    }
+
+    @keyframes galaxySpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes nebulaShift {
+      to { transform: translate(-30px, 8px); }
+    }
+
+    @keyframes meteor {
+      0% { opacity: 0; transform: translateX(0); }
+      1% { opacity: 1; }
+      7% { opacity: 0; transform: translateX(${this.width / 2}px); }
+      100% { opacity: 0; transform: translateX(${this.width / 2}px); }
+    }
+
+    @keyframes auroraSway {
+      from { transform: translateX(0); }
+      to { transform: translateX(${this.width / 2}px); }
+    }
+
+    @keyframes auroraBreathe {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    .nebula {
+      animation: nebulaShift 30s ease-in-out infinite alternate;
+    }
+    .galaxy {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: galaxySpin 80s linear infinite;
+    }
+    .meteor {
+      opacity: 0;
+      animation: meteor 10s ease-in infinite;
+    }
+    .aurora-band {
+      animation-name: auroraSway, auroraBreathe;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
   `;
   }
 
