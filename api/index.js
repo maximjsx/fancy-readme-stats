@@ -37,9 +37,6 @@ export default async (req, res) => {
   if (blacklist.includes(username)) {
     return res.send(
       renderError("Something went wrong", "This username is blacklisted", {
-        title_color,
-        text_color,
-        border_color,
         theme,
       }),
     );
@@ -64,7 +61,7 @@ export default async (req, res) => {
 
     res.setHeader(
       "Cache-Control",
-      `max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
+      `max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=${CONSTANTS.TEN_DAY}`,
     );
 
 

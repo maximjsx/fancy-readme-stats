@@ -11,7 +11,6 @@ import {
   request,
   wrapTextMultiline,
 } from "../common/utils.js";
-import { trackUsername } from "../common/db.js";
 
 dotenv.config();
 
@@ -79,7 +78,6 @@ const fetcher = (variables, token) => {
     },
     {
       Authorization: `bearer ${token}`,
-      timeout: 10000, //10 second timeout
     },
   );
 };
@@ -232,7 +230,7 @@ const fetchStats = async (
   });
 
   const cachedData = statsCache.get(cacheKey);
-  if (cachedData && Date.now() - cachedData.timestamp < CACHE_TTL) {
+  if (cachedData?.stats && Date.now() - cachedData.timestamp < CACHE_TTL) {
     return cachedData.stats;
   }
 

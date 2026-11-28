@@ -1,7 +1,6 @@
 // @ts-check
 import { retryer } from "../common/retryer.js";
 import { MissingParamError, request } from "../common/utils.js";
-import { trackUsername, trackRepository } from "../common/db.js";
 
 /**
  * @typedef {import('axios').AxiosRequestHeaders} AxiosRequestHeaders Axios request headers.

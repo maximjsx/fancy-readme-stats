@@ -223,6 +223,9 @@ const fallbackColor = (color, fallbackColor) => {
  * @typedef {import('axios').AxiosRequestConfig['headers']} AxiosRequestConfigHeaders Axios request headers.
  */
 
+// github's image proxy (camo) gives up after a few seconds, so fail fast
+const GITHUB_API_TIMEOUT_MS = 5000;
+
 /**
  * Send GraphQL request to GitHub API.
  *
@@ -236,6 +239,7 @@ const request = (data, headers) => {
     method: "post",
     headers,
     data,
+    timeout: GITHUB_API_TIMEOUT_MS,
   });
 };
 
