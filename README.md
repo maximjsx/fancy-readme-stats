@@ -1,6 +1,6 @@
 <div align="center"><sup>Based on <a href="https://github.com/anuraghazra/github-readme-stats">anuraghazra/github-readme-stats</a></sup></div>
 
-[![Example card](https://stats.maximjsx.com/api/pin-wide/?username=maximjsx&repo=fancy-readme-stats&dark_bg=3&theme=forest_winter&footer=Add%20this%20to%20your%20own%20readme%20:%29&title=✨%20𝕱𝖆𝖓𝖈𝖞%20𝕮𝖆𝖗𝖉𝖘%20✨&description=Animated%20GitHub%20profile%20cards%20displaying%20stats%2c%20custom%20text.%0A%208%20animated%20parallax%20backgrounds.)](https://github.com/maximjsx/fancy-readme-stats)
+[![Example card](https://stats.maximjsx.com/api/pin-wide/?username=maximjsx&repo=fancy-readme-stats&dark_bg=3&theme=forest_winter&footer=Add%20this%20to%20your%20own%20readme%20:%29&title=✨%20𝕱𝖆𝖓𝖈𝖞%20𝕮𝖆𝖗𝖉𝖘%20✨&description=Animated%20GitHub%20profile%20cards%20displaying%20stats%2c%20custom%20text.%0A%2010%20animated%20parallax%20backgrounds.)](https://github.com/maximjsx/fancy-readme-stats)
 
 **What is different in this fork?**
 - Animated parallax backgrounds for every card
@@ -51,6 +51,8 @@ To use this card in your GitHub profile README, add the following Markdown snipp
 - rain
 - red_rain
 - snow
+- space
+- aurora
 
 [Here is a list of **all** themes](/themes/index.js) also the not animated ones.
 
@@ -63,6 +65,8 @@ To use this card in your GitHub profile README, add the following Markdown snipp
 [![Rain](https://stats.maximjsx.com/api?card=1&username=maximjsx&theme=rain&hide_border=true&description=rain&hide=stars,contribs,issues,commits,prs,prs_merged&height=170&title=Theme&show_icons=true&include_all_commits=false)](https://github.com/maximjsx/fancy-readme-stats)
 [![Red Rain](https://stats.maximjsx.com/api?card=1&username=maximjsx&theme=red_rain&hide_border=true&description=red_rain&hide=stars,contribs,issues,commits,prs,prs_merged&height=170&title=Theme&show_icons=true&include_all_commits=false)](https://github.com/maximjsx/fancy-readme-stats)
 [![Snow](https://stats.maximjsx.com/api?card=1&username=maximjsx&theme=snow&hide_border=true&description=snow&hide=stars,contribs,issues,commits,prs,prs_merged&height=170&title=Theme&show_icons=true&include_all_commits=false)](https://github.com/maximjsx/fancy-readme-stats)
+[![Space](https://stats.maximjsx.com/api?card=1&username=maximjsx&theme=space&hide_border=true&description=space&hide=stars,contribs,issues,commits,prs,prs_merged&height=170&title=Theme&show_icons=true&include_all_commits=false)](https://github.com/maximjsx/fancy-readme-stats)
+[![Aurora](https://stats.maximjsx.com/api?card=1&username=maximjsx&theme=aurora&hide_border=true&description=aurora&hide=stars,contribs,issues,commits,prs,prs_merged&height=170&title=Theme&show_icons=true&include_all_commits=false)](https://github.com/maximjsx/fancy-readme-stats)
 
 ### Stats card Parameters
 | Parameter | Type | Description |
